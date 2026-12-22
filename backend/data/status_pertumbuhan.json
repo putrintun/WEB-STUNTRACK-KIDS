@@ -1,0 +1,50 @@
+{
+  "statuses": [
+    {
+      "label": "Tinggi",
+      "keterangan": "Tinggi badan di atas standar",
+      "zscore_min": 3,
+      "zscore_max": null,
+      "zscore_min_inclusive": true,
+      "tren_rank": 2,
+      "accent": "#1FA454",
+      "bg": "#E5F7EA",
+      "glow": "rgba(31,164,84,0.16)"
+    },
+    {
+      "label": "Normal",
+      "keterangan": "Tinggi badan sesuai usia balita",
+      "zscore_min": -2,
+      "zscore_max": 3,
+      "zscore_min_inclusive": true,
+      "zscore_max_inclusive": false,
+      "tren_rank": 2,
+      "accent": "#1FA454",
+      "bg": "#E5F7EA",
+      "glow": "rgba(31,164,84,0.16)"
+    },
+    {
+      "label": "Pendek",
+      "keterangan": "Tinggi badan di bawah standar",
+      "zscore_min": -3,
+      "zscore_max": -2,
+      "zscore_min_inclusive": true,
+      "zscore_max_inclusive": false,
+      "tren_rank": 1,
+      "accent": "#E8B93A",
+      "bg": "#FDF3DC",
+      "glow": "rgba(232,185,58,0.16)"
+    },
+    {
+      "label": "Sangat Pendek",
+      "keterangan": "Tinggi badan jauh di bawah standar",
+      "zscore_min": null,
+      "zscore_max": -3,
+      "zscore_max_inclusive": false,
+      "tren_rank": 0,
+      "accent": "#F08C1C",
+      "bg": "#FFF1DE",
+      "glow": "rgba(240,140,28,0.16)"
+    }
+  ]
+}

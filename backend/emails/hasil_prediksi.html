@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasil Analisis Balita</title>
+  <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #f8f9fa;
+    }
+
+    .container {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      margin: 20px;
+    }
+
+    .header {
+      text-align: center;
+      border-bottom: 3px solid #2d465e;
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+    }
+
+    .logo {
+      width: auto !important;
+      height: 75px !important;
+      text-align: center !important;
+    }
+
+    .greeting {
+      font-size: 18px;
+      font-weight: bold;
+      color: #111A2B;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      color: #2d465e;
+      font-size: 28px;
+      margin: 20px 0;
+      font-weight: 700;
+    }
+
+    .content {
+      margin: 20px 0;
+    }
+
+    .analysis-button {
+      display: inline-block;
+      background-color: #EAA0A3;
+      color: white !important;
+      padding: 15px 30px;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      margin: 20px 0;
+      transition: background-color 0.3s;
+    }
+
+    .analysis-button:hover {
+      background-color: #d88b8f;
+    }
+
+    .footer {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+      text-align: center;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .signature {
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+      text-align: center;
+      color: #666;
+    }
+
+    .signature strong {
+      color: #111A2B;
+    }
+
+    .no-reply {
+      text-align: center;
+      font-style: italic;
+      color: #999;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SECTION: Email Content -->
+  <div class="container">
+    <div class="logo">
+      <img src="cid:logo_cid" alt="StunTrack Logo" style="width: auto !important; height: 75px !important;">
+    </div>
+    <hr>
+    <div class="content">
+      <div class="greeting">Yth. $nama_orang_tua,</div>
+      <p>Terima kasih telah mengisi kuesioner kesehatan balita melalui platform StunTrack. Kami telah menerima data
+        pengisian untuk balita: <strong>$balita_names</strong> dan melakukan analisis terhadap kondisi gizinya.</p>
+      <p>Hasil analisis lengkap dapat Anda akses melalui tautan berikut:</p>
+      <div style="text-align: center;">
+        <a href="$analysis_url" class="analysis-button">Lihat Hasil Analisis</a>
+      </div>
+      <p>Hasil analisis ini mencakup:</p>
+      <ul>
+        <li>Status Pertumbuhan</li>
+        <li>Risiko Stunting</li>
+        <li>Faktor Risiko Stunting</li>
+        <li>Rekomendasi Pencegahan dan Perawatan</li>
+        <li>Perbandingan Hasil</li>
+      </ul>
+      <p>Gunakan informasi ini sebagai acuan untuk memantau pertumbuhan balita Anda dan mengambil langkah pencegahan
+        atau perawatan yang sesuai.</p>
+    </div>
+    <div class="signature">
+      <p><strong>Tim StunTrack</strong><br>
+        stuntingtracking@gmail.com<br>
+        <em>Pesan ini dikirim otomatis dari website StunTrack</em><br>
+        <em>*Mohon untuk tidak membalas email ini secara langsung</em><br>
+    </div>
+  </div>
+  <!-- /SECTION: Email Content -->
+
+</body>
+
+</html>

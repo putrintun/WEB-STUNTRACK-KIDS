@@ -1,0 +1,35 @@
+{
+  "statuses": [
+    {
+      "label": "Rendah",
+      "keterangan": "skor jauh di bawah rata-rata, risiko stunting rendah",
+      "min": null,
+      "max": -1.0,
+      "max_inclusive": false,
+      "accent": "#1FA454",
+      "bg": "#E5F7EA",
+      "gauge_pct": 15
+    },
+    {
+      "label": "Sedang",
+      "keterangan": "skor mendekati rata-rata populasi, risiko stunting sedang",
+      "min": -1.0,
+      "max": 1.0,
+      "min_inclusive": true,
+      "max_inclusive": true,
+      "accent": "#E8B93A",
+      "bg": "#FDF3DC",
+      "gauge_pct": 50
+    },
+    {
+      "label": "Tinggi",
+      "keterangan": "skor jauh di atas rata-rata, risiko stunting tinggi",
+      "min": 1.0,
+      "max": null,
+      "min_inclusive": false,
+      "accent": "#F08C1C",
+      "bg": "#FFF1DE",
+      "gauge_pct": 85
+    }
+  ]
+}

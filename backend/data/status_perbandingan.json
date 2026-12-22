@@ -1,0 +1,70 @@
+{
+    "Tinggi": {
+        "Rendah": {
+            "label": "Perlu Dipertahankan",
+            "keterangan": "Tinggi badan berada dalam kategori tinggi berdasarkan standar WHO dan tingkat faktor risiko stunting tergolong rendah. Kondisi pertumbuhan perlu dipertahankan melalui pemantauan pertumbuhan secara rutin.",
+            "level": "aman"
+        },
+        "Sedang": {
+            "label": "Perlu Dipantau",
+            "keterangan": "Tinggi badan berada dalam kategori tinggi berdasarkan standar WHO, namun terdapat beberapa faktor risiko stunting yang perlu diperhatikan. Pemantauan pertumbuhan dan evaluasi terhadap faktor risiko perlu dilakukan secara berkala.",
+            "level": "pantau"
+        },
+        "Tinggi": {
+            "label": "Perlu Diwaspadai",
+            "keterangan": "Tinggi badan masih berada dalam kategori tinggi berdasarkan standar WHO, namun tingkat faktor risiko stunting tergolong tinggi. Kondisi ini memerlukan perhatian lebih terhadap faktor risiko yang teridentifikasi agar tidak memengaruhi pertumbuhan anak.",
+            "level": "waspada"
+        }
+    },
+    "Normal": {
+        "Rendah": {
+            "label": "Perlu Dipertahankan",
+            "keterangan": "Tinggi badan berada dalam kategori normal berdasarkan standar WHO dan tingkat faktor risiko stunting tergolong rendah. Kondisi pertumbuhan perlu dipertahankan melalui pemantauan pertumbuhan secara rutin.",
+            "level": "aman"
+        },
+        "Sedang": {
+            "label": "Perlu Dipantau",
+            "keterangan": "Tinggi badan berada dalam kategori normal berdasarkan standar WHO, namun terdapat beberapa faktor risiko stunting yang perlu diperhatikan. Pemantauan pertumbuhan dan evaluasi terhadap faktor risiko perlu dilakukan secara berkala.",
+            "level": "pantau"
+        },
+        "Tinggi": {
+            "label": "Perlu Diwaspadai",
+            "keterangan": "Tinggi badan masih berada dalam kategori normal berdasarkan standar WHO, namun tingkat faktor risiko stunting tergolong tinggi. Kondisi ini memerlukan perhatian lebih terhadap faktor risiko yang teridentifikasi agar tidak memengaruhi pertumbuhan anak.",
+            "level": "waspada"
+        }
+    },
+    "Pendek": {
+        "Rendah": {
+            "label": "Perlu Ditelusuri",
+            "keterangan": "Tinggi badan berada dalam kategori pendek berdasarkan standar WHO, sementara tingkat faktor risiko stunting tergolong rendah. Kondisi ini perlu ditelusuri lebih lanjut untuk mengidentifikasi kemungkinan faktor lain yang berkaitan dengan pertumbuhan anak.",
+            "level": "telusuri"
+        },
+        "Sedang": {
+            "label": "Perlu Penanganan Bertahap",
+            "keterangan": "Tinggi badan berada dalam kategori pendek berdasarkan standar WHO dan terdapat beberapa faktor risiko stunting yang perlu diperhatikan. Perbaikan terhadap faktor risiko yang teridentifikasi perlu dilakukan secara bertahap disertai pemantauan pertumbuhan secara berkala.",
+            "level": "perhatian"
+        },
+        "Tinggi": {
+            "label": "Perlu Penanganan Intensif",
+            "keterangan": "Tinggi badan berada dalam kategori pendek berdasarkan standar WHO dan tingkat faktor risiko stunting tergolong tinggi. Kondisi ini memerlukan perhatian dan penanganan yang lebih intensif terhadap faktor risiko yang teridentifikasi serta pemantauan pertumbuhan secara berkala bersama tenaga kesehatan.",
+            "level": "darurat"
+        }
+    },
+    "Sangat Pendek": {
+        "Rendah": {
+            "label": "Sangat Perlu Ditelusuri",
+            "keterangan": "Tinggi badan berada dalam kategori sangat pendek berdasarkan standar WHO, sementara tingkat faktor risiko stunting tergolong rendah. Kondisi ini perlu ditelusuri lebih lanjut untuk mengidentifikasi kemungkinan faktor lain yang berkaitan dengan pertumbuhan anak.",
+            "level": "sangat telusuri"
+        },
+        "Sedang": {
+            "label": "Sangat Perlu Penanganan Bertahap",
+            "keterangan": "Tinggi badan berada dalam kategori sangat pendek berdasarkan standar WHO dan terdapat beberapa faktor risiko stunting yang perlu diperhatikan. Perbaikan terhadap faktor risiko yang teridentifikasi perlu dilakukan secara bertahap dengan pemantauan pertumbuhan secara berkala.",
+            "level": "sangat perhatian"
+        },
+        "Tinggi": {
+            "label": "Sangat Perlu Penanganan Intensif",
+            "keterangan": "Tinggi badan berada dalam kategori sangat pendek berdasarkan standar WHO dan tingkat faktor risiko stunting tergolong tinggi. Kondisi ini memerlukan perhatian dan penanganan yang lebih intensif terhadap faktor risiko yang teridentifikasi serta pemantauan pertumbuhan secara berkala bersama tenaga kesehatan.",
+            "level": "sangat darurat"
+        }
+    }
+}

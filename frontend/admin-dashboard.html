@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+
+<html lang="id">
+
+<head>
+
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Dashboard Admin - StunTrack</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- SECTION: Favicons -->
+  <link href="assets/img/LOGO-2.png" rel="icon">
+  <link href="assets/img/LOGO-2.png" rel="apple-touch-icon">
+  <!-- /SECTION: Favicons -->
+
+  <!-- SECTION: Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <!-- /SECTION: Fonts -->
+
+  <!-- SECTION: Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- /SECTION: Vendor CSS Files -->
+
+  <!-- SECTION: Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+  <!-- /SECTION: Main CSS File -->
+
+  <!-- SECTION: Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8/hammer.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
+  <!-- /SECTION: Chart.js -->
+
+</head>
+
+<body class="index-page page-admin-dashboard">
+
+  <!-- SECTION: Header -->
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div
+      class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+      <a href="/" class="logo d-flex align-items-center me-auto me-xl-0">
+        <h1 class="sitename">
+          <img src="assets/img/LOGO.png" alt="StunTrack">
+        </h1>
+      </a>
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="#" class="admin-tab-link active" data-tab="overview">Ringkasan</a></li>
+          <li><a href="#" class="admin-tab-link" data-tab="riwayat">Riwayat Hasil Analisis</a></li>
+          <li><a href="#" class="admin-tab-link" data-tab="manajemen">Data Orang Tua &amp; Balita</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+      <div class="admin-navbar-actions">
+        <span class="admin-email-chip"><i class="bi bi-person-circle"></i> <span id="adminEmailLabel">...</span></span>
+        <button type="button" class="btn-admin-logout" id="logoutBtn">Keluar</button>
+      </div>
+    </div>
+  </header>
+  <!-- /SECTION: Header -->
+
+  <main class="main">
+
+    <!-- SECTION: Page Title -->
+    <div class="page-title light-background">
+      <div class="container">
+        <span class="pt-eyebrow" id="pageTitleEyebrow">Overview</span>
+        <h1 id="pageTitleHeading" class="u-ff-Mont-HeavyDEMO-var-headi">Ringkasan Utama</h1>
+        <p class="page-description u-c-var-muted" id="pageTitleDesc">
+          Statistik data balita dan orang tua yang terdaftar dalam StunTrack
+        </p>
+      </div>
+    </div>
+    <!-- /SECTION: Page Title -->
+
+    <!-- SECTION: Overview -->
+    <div class="admin-section active" id="tab-overview">
+      <div class="container-fluid container-xl">
+        <div class="pt-updated-row u-mt-24px">
+          <div class="pt-updated-badge">
+            <span class="pt-updated-text">
+              <span class="pt-updated-label">Data terakhir diperbarui pada</span>
+              <span class="pt-updated-value" id="lastUpdatedValue">&ndash;</span>
+            </span>
+          </div>
+        </div>
+        <div class="stat-row u-mt-24px" id="summaryCards">
+          <div class="loading-note">Memuat ringkasan</div>
+        </div>
+        <div class="section-title-plain u-m-28px-0">
+          <span class="stp-eyebrow">Chart</span>
+          <h2>Analisis Pertumbuhan &amp; Risiko Stunting</h2>
+          <p>Gambaran status pertumbuhan, prediksi risiko, dan faktor risiko stunting</p>
+        </div>
+        <div class="chart-grid">
+          <div class="admin-card card shadow-lg border-0 rounded-4 p-0 overflow-hidden full">
+            <div class="card-header">
+              <h4><i class="bi bi-grid-3x3-gap-fill"></i>Status Pertumbuhan, Prediksi Risiko, dan Perbandingan</h4>
+              <div class="pm-status-tabs" id="pmStatusTabs">
+                <button type="button" class="pm-status-tab active" data-status="semua">Seluruh Anak</button>
+                <button type="button" class="pm-status-tab" data-status="aktif">Aktif</button>
+                <button type="button" class="pm-status-tab" data-status="tidak_aktif">Tidak Aktif</button>
+              </div>
+            </div>
+            <div class="card-body card-body-matrix">
+              <div id="perbandinganMatrixWrap">
+                <div class="loading-note">Memuat matriks</div>
+              </div>
+            </div>
+          </div>
+          <div class="admin-card card shadow-lg border-0 rounded-4 p-0 overflow-hidden full">
+            <div class="card-header">
+              <h4><i class="bi bi-graph-up"></i>Grafik Pertumbuhan Rata-rata Balita (Tinggi Badan menurut Usia)</h4>
+            </div>
+            <div class="card-body">
+              <div class="growth-split">
+                <div class="growth-split-col">
+                  <div class="d-flex align-items-center justify-content-between gap-2">
+                    <div class="growth-split-title"><i class="bi bi-gender-male"></i> Laki-laki</div>
+                    <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                      <button type="button" class="growth-chart-zoom-btn" title="Perbesar" data-growth-action="zoom-in" data-chart-id="growthChartBoys"><i class="bi bi-plus-lg"></i></button>
+                      <button type="button" class="growth-chart-zoom-btn" title="Perkecil" data-growth-action="zoom-out" data-chart-id="growthChartBoys"><i class="bi bi-dash-lg"></i></button>
+                      <button type="button" class="growth-chart-zoom-btn" title="Reset Zoom" data-growth-action="reset" data-chart-id="growthChartBoys"><i class="bi bi-arrow-counterclockwise"></i></button>
+                    </div>
+                  </div>
+                  <div class="chart-wrap"><canvas id="growthChartBoys"></canvas></div>
+                </div>
+                <div class="growth-split-col">
+                  <div class="d-flex align-items-center justify-content-between gap-2">
+                    <div class="growth-split-title"><i class="bi bi-gender-female"></i> Perempuan</div>
+                    <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                      <button type="button" class="growth-chart-zoom-btn" title="Perbesar" data-growth-action="zoom-in" data-chart-id="growthChartGirls"><i class="bi bi-plus-lg"></i></button>
+                      <button type="button" class="growth-chart-zoom-btn" title="Perkecil" data-growth-action="zoom-out" data-chart-id="growthChartGirls"><i class="bi bi-dash-lg"></i></button>
+                      <button type="button" class="growth-chart-zoom-btn" title="Reset Zoom" data-growth-action="reset" data-chart-id="growthChartGirls"><i class="bi bi-arrow-counterclockwise"></i></button>
+                    </div>
+                  </div>
+                  <div class="chart-wrap"><canvas id="growthChartGirls"></canvas></div>
+                </div>
+              </div>
+              <div id="growthChartLegend" class="growth-legend"></div>
+            </div>
+          </div>
+          <div class="admin-card card shadow-lg border-0 rounded-4 p-0 overflow-hidden full">
+            <div class="card-header">
+              <h4><i class="bi bi-bar-chart-fill"></i>Faktor yang Paling Berpengaruh terhadap Risiko Stunting</h4>
+            </div>
+            <div class="card-body">
+              <div class="chart-wrap"><canvas id="riskFactorChart"></canvas></div>
+            </div>
+          </div>
+        </div>
+        <div class="section-title-plain u-m-28px-0">
+          <span class="stp-eyebrow">Demografi</span>
+          <h2>Profil Orang Tua</h2>
+          <p>Sebaran pekerjaan dan tingkat pendidikan orang tua terdaftar</p>
+        </div>
+        <div class="chart-grid">
+          <div class="admin-card card shadow-lg border-0 rounded-4 p-0 overflow-hidden">
+            <div class="card-header">
+              <h4><i class="bi bi-briefcase-fill"></i>Distribusi Pekerjaan Orang Tua</h4>
+            </div>
+            <div class="card-body">
+              <div class="doughnut-body">
+                <div class="doughnut-canvas-wrap"><canvas id="jobChart"></canvas></div>
+                <div id="jobChartLegend" class="doughnut-legend"></div>
+              </div>
+            </div>
+          </div>
+          <div class="admin-card card shadow-lg border-0 rounded-4 p-0 overflow-hidden">
+            <div class="card-header">
+              <h4><i class="bi bi-mortarboard-fill"></i>Distribusi Pendidikan Orang Tua</h4>
+            </div>
+            <div class="card-body">
+              <div class="doughnut-body">
+                <div class="doughnut-canvas-wrap"><canvas id="eduChart"></canvas></div>
+                <div id="eduChartLegend" class="doughnut-legend"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- /SECTION: Overview -->
+
+    <!-- SECTION: Riwayat -->
+    <div class="admin-section" id="tab-riwayat">
+      <div class="container-fluid container-xl">
+        <div class="filter-bar u-mt-24px">
+          <div class="field-icon u-flex-2-1-260px">
+            <i class="bi bi-search"></i>
+            <input type="text" id="riwayatSearch" placeholder="Cari menurut kata kunci...">
+          </div>
+          <div class="field-icon">
+            <i class="bi bi-calendar-event"></i>
+            <input type="text" class="date-input" id="riwayatDariFilter" placeholder="Tanggal Awal" title="Tanggal awal"
+              readonly>
+          </div>
+          <div class="field-icon">
+            <i class="bi bi-calendar-check"></i>
+            <input type="text" class="date-input" id="riwayatSampaiFilter" placeholder="Tanggal Akhir"
+              title="Tanggal akhir" readonly>
+          </div>
+          <button type="button" class="btn-apply-filter" id="riwayatFilterBtn"><i class="bi bi-sliders"></i>Terapkan
+            Filter</button>
+          <button class="btn-reset-filter" id="riwayatResetBtn" type="button"><i
+              class="bi bi-arrow-counterclockwise"></i>Reset Filter</button>
+        </div>
+        <div class="admin-card card shadow-lg border-0 rounded-4 p-0 overflow-hidden">
+          <div class="card-body u-ovx-auto">
+            <table class="admin-table">
+              <colgroup>
+                <col class="u-w-130px">
+                <col class="u-w-170px">
+                <col class="u-w-200px">
+                <col class="u-w-150px">
+                <col class="u-w-150px">
+                <col class="u-w-190px">
+                <col class="u-w-110px">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th class="th-sort" data-key="tanggal_pengisian" data-sort-group="riwayat"
+                    data-sort-key="tanggal_pengisian">Tanggal <i class="bi bi-arrow-down-up sort-ic"></i></th>
+                  <th class="th-sort" data-key="nama_balita" data-sort-group="riwayat" data-sort-key="nama_balita">Nama
+                    Balita <i class="bi bi-arrow-down-up sort-ic"></i></th>
+                  <th class="th-sort col-ortu" data-key="nama_orang_tua" data-sort-group="riwayat"
+                    data-sort-key="nama_orang_tua">Orang Tua <i class="bi bi-arrow-down-up sort-ic"></i></th>
+                  <th class="th-sort" data-key="stunting" data-sort-group="riwayat" data-sort-key="stunting">Pertumbuhan
+                    <i class="bi bi-arrow-down-up sort-ic"></i>
+                  </th>
+                  <th class="th-sort" data-key="status_risiko" data-sort-group="riwayat" data-sort-key="status_risiko">
+                    Risiko <i class="bi bi-arrow-down-up sort-ic"></i></th>
+                  <th class="th-sort" data-key="status_perbandingan" data-sort-group="riwayat"
+                    data-sort-key="status_perbandingan">Perbandingan <i class="bi bi-arrow-down-up sort-ic"></i></th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="riwayatTableBody">
+                <tr>
+                  <td colspan="7" class="loading-note">Memuat data...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination-bar" id="riwayatPagination"></div>
+        </div>
+      </div>
+    </div>
+    <!-- /SECTION: Riwayat -->
+
+    <!-- SECTION: Manajemen Data -->
+    <div class="admin-section" id="tab-manajemen">
+      <div class="container-fluid container-xl">
+        <div class="filter-bar u-mt-24px">
+          <div class="field-icon u-flex-2-1-260px">
+            <i class="bi bi-search"></i>
+            <input type="text" id="ortuSearch" placeholder="Cari menurut kata kunci...">
+          </div>
+          <div class="field-icon">
+            <i class="bi bi-briefcase"></i>
+            <select id="ortuPekerjaanFilter">
+              <option value="">Semua Pekerjaan</option>
+            </select>
+          </div>
+          <div class="field-icon">
+            <i class="bi bi-mortarboard"></i>
+            <select id="ortuPendidikanFilter">
+              <option value="">Semua Pendidikan</option>
+            </select>
+          </div>
+          <button type="button" class="btn-apply-filter" id="ortuFilterBtn"><i class="bi bi-sliders"></i>Terapkan
+            Filter</button>
+          <button class="btn-reset-filter" id="ortuResetBtn" type="button"><i
+              class="bi bi-arrow-counterclockwise"></i>Reset Filter</button>
+        </div>
+        <div class="admin-card card shadow-lg border-0 rounded-4 p-0 overflow-hidden">
+          <div class="card-body u-ovx-auto">
+            <table class="admin-table">
+              <colgroup>
+                <col class="u-w-220px">
+                <col class="u-w-220px">
+                <col class="u-w-220px">
+                <col class="u-w-120px">
+                <col class="u-w-120px">
+                <col class="u-w-120px">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th class="col-nama-ortu th-sort" data-key="nama_orang_tua" data-sort-group="ortu"
+                    data-sort-key="nama_orang_tua">Nama Orang Tua <i class="bi bi-arrow-down-up sort-ic"></i></th>
+                  <th class="col-email th-sort" data-key="email" data-sort-group="ortu" data-sort-key="email">Email <i
+                      class="bi bi-arrow-down-up sort-ic"></i></th>
+                  <th class="col-pekerjaan th-sort" data-key="pekerjaan" data-sort-group="ortu"
+                    data-sort-key="pekerjaan">Pekerjaan <i class="bi bi-arrow-down-up sort-ic"></i></th>
+                  <th class="col-pendidikan th-sort" data-key="pendidikan" data-sort-group="ortu"
+                    data-sort-key="pendidikan">Pendidikan <i class="bi bi-arrow-down-up sort-ic"></i></th>
+                  <th class="col-anak">Balita</th>
+                  <th class="col-aksi">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="ortuTableBody">
+                <tr>
+                  <td colspan="6" class="loading-note">Memuat data...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination-bar" id="ortuPagination"></div>
+        </div>
+      </div>
+    </div>
+    <!-- /SECTION: Manajemen Data -->
+
+  </main>
+
+  <!-- SECTION: Footer -->
+  <footer id="footer" class="footer light-background py-5">
+    <div class="container">
+      <div class="row gy-4 justify-content-between align-items-start">
+        <div class="col-lg-6 col-md-7">
+          <a href="/" class="logo d-flex align-items-center mb-3">
+            <img src="assets/img/LOGO.png" alt="StunTrack" class="u-h-50px_mr-10px">
+          </a>
+          <p class="text-muted mb-0">
+            Setiap data punya makna. Platform ini membantu Anda memantau status pertumbuhan balita, memprediksi risiko
+            stunting, serta menganalisis faktor risiko yang memengaruhinya untuk tumbuh kembang yang lebih baik.
+          </p>
+        </div>
+        <div class="col-lg-4 col-md-5">
+          <h5 class="fw-semibold mb-3">Hubungi Kami</h5>
+          <p class="text-muted mb-1">Fakultas STEM Universitas Brawijaya</p>
+          <p class="text-muted mb-1">Jl. Veteran, Malang 65145</p>
+          <p class="text-muted mb-1">
+            <strong>Phone:</strong>
+            <span>+62 813-2970-7103 / +62 813-2510-8545</span>
+          </p>
+          <p class="text-muted mb-0">
+            <strong>Email:</strong>
+            <span>stuntingtracking@gmail.com</span>
+          </p>
+        </div>
+      </div>
+      <hr class="my-4">
+      <div class="text-center small text-muted">
+        © 2026 <strong class="sitename">StunTrack</strong> — All Rights Reserved
+      </div>
+    </div>
+  </footer>
+  <!-- /SECTION: Footer -->
+
+  <!-- SECTION: Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
+      class="bi bi-arrow-up-short"></i></a>
+  <!-- /SECTION: Scroll Top -->
+
+  <!-- SECTION: Modal Detail Riwayat -->
+  <div class="modal fade" id="riwayatDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content u-br-16px_bd-none">
+        <div class="modal-header u-bg-212E48_c-fff_br-16px-16px-0-0">
+          <h5 class="modal-title u-c-fff"><i class="bi bi-clipboard2-pulse-fill u-mr-8px_c-fff"></i>Detail Hasil
+            Analisis</h5>
+        </div>
+        <div class="modal-body" id="riwayatDetailBody">Memuat...</div>
+        <div class="modal-footer u-4446fcfa">
+          <button type="button" id="riwayatHapusBtn" class="btn btn-danger u-br-20px_p-6px-20px"><i
+              class="bi bi-trash3-fill u-mr-6px"></i>Hapus</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- /SECTION: Modal Detail Riwayat -->
+
+  <!-- SECTION: Modal Edit Orang Tua -->
+  <div class="modal fade" id="editOrtuModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content u-br-16px_bd-none">
+        <div class="modal-header u-bg-212E48_c-fff_br-16px-16px-0-0">
+          <h5 class="modal-title u-c-fff"><i class="bi bi-person-fill-gear u-mr-8px"></i>Edit Data Orang Tua</h5>
+        </div>
+        <div class="modal-body">
+          <form id="editOrtuForm">
+            <input type="hidden" id="editOrtuId">
+            <div class="field-grid">
+              <div class="mb-3 full"><label class="form-label" for="editOrtuNama">Nama</label>
+                <input type="text" class="form-control" id="editOrtuNama">
+              </div>
+              <div class="mb-3"><label class="form-label" for="editOrtuEmail">Email</label>
+                <input type="email" class="form-control" id="editOrtuEmail">
+              </div>
+              <div class="mb-3"><label class="form-label" for="editOrtuTanggalLahir">Tanggal Lahir</label>
+                <div class="input-group">
+                  <input type="text" class="form-control date-input" id="editOrtuTanggalLahir"
+                    placeholder="Tanggal Lahir" readonly>
+                  <span class="input-group-text u-cur-pointer"><i class="bi bi-calendar"></i></span>
+                </div>
+              </div>
+              <div class="mb-3"><label class="form-label" for="editOrtuPekerjaan">Pekerjaan</label>
+                <select class="form-control" id="editOrtuPekerjaan">
+                  <option value="PNS/TNI/Polri">Pegawai Negeri (PNS / TNI / Polri)</option>
+                  <option value="Pegawai Swasta">Pegawai Swasta / Karyawan Kantor</option>
+                  <option value="Wiraswasta">Wiraswasta / Pengusaha</option>
+                  <option value="Pedagang">Pedagang / Penjual</option>
+                  <option value="Petani/Peternak/Perkebun">Petani / Peternak / Perkebun</option>
+                  <option value="Nelayan">Nelayan</option>
+                  <option value="Buruh">Buruh / Pekerja Harian / Kuli</option>
+                  <option value="Transportasi">Sopir / Ojek / Transportasi</option>
+                  <option value="Tenaga Pendidik">Guru / Dosen / Tenaga Pendidik</option>
+                  <option value="Tenaga Kesehatan">Tenaga Kesehatan (Dokter, Perawat, Bidan, dsb.)</option>
+                  <option value="Ibu Rumah Tangga">Ibu Rumah Tangga</option>
+                  <option value="Pensiunan">Pensiunan</option>
+                  <option value="Tidak Bekerja">Tidak Bekerja</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+              <div class="mb-3"><label class="form-label" for="editOrtuPendidikan">Pendidikan</label>
+                <select class="form-control" id="editOrtuPendidikan">
+                  <option value="SD">SD</option>
+                  <option value="SMP">SMP</option>
+                  <option value="SMA">SMA</option>
+                  <option value="Diploma">Diploma</option>
+                  <option value="Sarjana">Sarjana</option>
+                  <option value="Magister">Magister</option>
+                  <option value="Doktor">Doktor</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+              <div class="mb-3 full"><label class="form-label" for="editOrtuAlamat">Alamat</label>
+                <input type="text" class="form-control" id="editOrtuAlamat">
+              </div>
+              <div class="mb-3 full"><label class="form-label" for="editOrtuGondok">Riwayat Gondok</label>
+                <select class="form-control" id="editOrtuGondok">
+                  <option value="Tidak">Tidak</option>
+                  <option value="Ya">Ya</option>
+                </select>
+              </div>
+            </div>
+            <div id="editOrtuError" class="alert alert-danger u-d-none"></div>
+          </form>
+        </div>
+        <div class="modal-footer u-jc-space-between">
+          <button type="button" id="editOrtuHapusBtn" class="btn btn-danger u-br-20px_p-6px-20px"><i
+              class="bi bi-trash3-fill u-mr-6px"></i>Hapus</button>
+          <div class="u-d-flex_gap-10px">
+            <button type="button" class="btn-modal-cancel" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" form="editOrtuForm" class="btn-modal-save">Simpan Perubahan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- /SECTION: Modal Edit Orang Tua -->
+
+  <!-- SECTION: Modal Edit Balita -->
+  <div class="modal fade" id="editBalitaModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content u-br-16px_bd-none">
+        <div class="modal-header u-bg-212E48_c-fff_br-16px-16px-0-0">
+          <h5 class="modal-title u-c-fff"><i class="bi bi-person-hearts u-mr-8px"></i>Edit Data Balita</h5>
+        </div>
+        <div class="modal-body">
+          <form id="editBalitaForm">
+            <input type="hidden" id="editBalitaId">
+            <div class="field-grid">
+              <div class="mb-3 full"><label class="form-label" for="editBalitaNama">Nama Balita</label>
+                <input type="text" class="form-control" id="editBalitaNama">
+              </div>
+              <div class="mb-3"><label class="form-label" for="editOrtuTanggalLahir">Tanggal Lahir</label>
+                <div class="input-group">
+                  <input type="text" class="form-control date-input" id="editBalitaTanggalLahir"
+                    placeholder="Tanggal Lahir" readonly>
+                  <span class="input-group-text u-cur-pointer"><i class="bi bi-calendar"></i></span>
+                </div>
+              </div>
+              <div class="mb-3"><label class="form-label" for="editBalitaJenisKelamin">Jenis Kelamin</label>
+                <select class="form-control" id="editBalitaJenisKelamin">
+                  <option value="Laki-laki">Laki-laki</option>
+                  <option value="Perempuan">Perempuan</option>
+                </select>
+              </div>
+            </div>
+            <div class="alert-warning-note">
+              <i class="bi bi-exclamation-triangle-fill"></i>
+              <div>
+                <div class="alert-warning-note__title">Mengubah tanggal lahir atau jenis kelamin akan menghitung ulang hasil analisis balita ini.</div>
+                <ul class="alert-warning-note__list">
+                  <li>Data pengisian dengan tanggal lebih awal dari tanggal lahir baru akan <strong>dihapus</strong>.</li>
+                  <li>Data pengisian saat usia balita sudah di atas 5 tahun juga akan <strong>dihapus</strong>.</li>
+                  <li>Jika seluruh data pengisian terhapus, Anda akan diminta konfirmasi untuk menghapus data balita ini (dan data orang tua, jika ini satu-satunya balita yang terdaftar).</li>
+                </ul>
+              </div>
+            </div>
+            <div id="editBalitaError" class="alert alert-danger u-d-none"></div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-modal-cancel" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" form="editBalitaForm" class="btn-modal-save">Simpan Perubahan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- /SECTION: Modal Edit Balita -->
+
+  <!-- SECTION: Modal Data Balita -->
+  <div class="modal fade" id="anakModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content u-br-16px_bd-none">
+        <div class="modal-header u-bg-212E48_c-fff_br-16px-16px-0-0">
+          <h5 class="modal-title u-c-fff"><i class="bi bi-people-fill u-mr-8px_c-fff"></i>Data Balita<span
+              id="anakModalOrtuNama" class="u-fw-400_op-8"></span></h5>
+        </div>
+        <div class="modal-body" id="anakModalBody"></div>
+      </div>
+    </div>
+  </div>
+  <!-- /SECTION: Modal Data Balita -->
+
+  <!-- SECTION: Datepicker Modal -->
+  <div id="datepicker-modal" class="datepicker-modal">
+    <div class="datepicker-overlay" id="datepicker-overlay"></div>
+    <div class="datepicker-container">
+      <div class="datepicker-header">
+        <button id="prev-month" class="datepicker-nav-btn" type="button">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+        <div class="datepicker-month-year">
+          <select id="datepicker-month" class="datepicker-select"></select>
+          <select id="datepicker-year" class="datepicker-select"></select>
+        </div>
+        <button id="next-month" class="datepicker-nav-btn" type="button">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+      <div class="datepicker-calendar">
+        <div class="datepicker-weekdays">
+          <div>Min</div>
+          <div>Sen</div>
+          <div>Sel</div>
+          <div>Rab</div>
+          <div>Kam</div>
+          <div>Jum</div>
+          <div>Sab</div>
+        </div>
+        <div id="datepicker-days" class="datepicker-days"></div>
+      </div>
+      <div class="datepicker-actions">
+        <button id="datepicker-cancel" class="btn btn-secondary" type="button">Batal</button>
+      </div>
+    </div>
+  </div>
+  <!-- /SECTION: Datepicker Modal -->
+
+  <!-- SECTION: Scripts -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/pages/admin-dashboard.js"></script>
+  <!-- /SECTION: Scripts -->
+
+</body>
+
+</html>

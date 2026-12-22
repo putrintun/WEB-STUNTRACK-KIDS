@@ -1,0 +1,27 @@
+{
+  "belum_ada_riwayat": {
+    "keterangan": "Perbarui data bulan depan!",
+    "color": "#5a6674"
+  },
+  "rules": [
+    {
+      "min": 1,
+      "max": null,
+      "min_inclusive": true,
+      "keterangan": "Membaik dari pengukuran sebelumnya"
+    },
+    {
+      "min": 0,
+      "max": 0,
+      "min_inclusive": true,
+      "max_inclusive": true,
+      "keterangan": "Stabil dari pengukuran sebelumnya"
+    },
+    {
+      "min": null,
+      "max": -1,
+      "max_inclusive": true,
+      "keterangan": "Memburuk dari pengukuran sebelumnya"
+    }
+  ]
+}

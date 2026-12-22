@@ -1,0 +1,46 @@
+{
+  "items": [
+    {
+      "label": "-3 SD",
+      "keterangan": "Tinggi badan balita berada jauh di bawah standar. Di bawah garis ini termasuk kategori sangat pendek.",
+      "color": "#D62839"
+    },
+    {
+      "label": "-2 SD",
+      "keterangan": "Tinggi badan balita berada di bawah batas standar. Di bawah garis ini termasuk kategori pendek.",
+      "color": "#F08C1C"
+    },
+    {
+      "label": "-1 SD",
+      "keterangan": "Tinggi badan balita sedikit di bawah nilai tengah, tetapi masih dalam rentang normal.",
+      "color": "#F08C1C"
+    },
+    {
+      "label": "Median",
+      "keterangan": "Nilai tengah tinggi badan balita sehat pada usia yang sama berdasarkan standar WHO.",
+      "color": "#8C97A3",
+      "dashed": true
+    },
+    {
+      "label": "+1 SD",
+      "keterangan": "Tinggi badan balita sedikit di atas nilai tengah berdasarkan standar WHO.",
+      "color": "#8BC98E"
+    },
+    {
+      "label": "+2 SD",
+      "keterangan": "Tinggi badan balita berada di atas nilai tengah berdasarkan standar WHO.",
+      "color": "#1FA454"
+    },
+    {
+      "label": "+3 SD",
+      "keterangan": "Tinggi badan balita berada jauh di atas nilai tengah berdasarkan standar WHO.",
+      "color": "#0D7A3D"
+    },
+    {
+      "label": null,
+      "keterangan": "Menunjukkan tinggi badan balita pada setiap pengukuran yang tercatat.",
+      "color": "#2d465e",
+      "hasPoint": true
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "X1": {
+    "keterangan": "Pengetahuan Ibu",
+    "meningkatkan": "Pahami pengertian stunting sebagai gangguan pertumbuhan anak, hubungan lingkungan kurang sehat dengan stunting, kecukupan gizi saat hamil, serta dampak kekurangan gizi sejak janin hingga berusia 3 tahun.",
+    "menurunkan": "Pertahankan pengetahuan ibu mengenai pengertian stunting sebagai gangguan pertumbuhan anak, hubungan lingkungan kurang sehat dengan stunting, kecukupan gizi saat hamil, serta dampak kekurangan gizi sejak janin hingga berusia 3 tahun."
+  },
+  "X2": {
+    "keterangan": "Tingkat Ekonomi",
+    "meningkatkan": "Atur pengelolaan ekonomi keluarga untuk memenuhi kebutuhan makan anak dan kebutuhan sehari-hari, mengelola pengeluaran agar sesuai dengan penghasilan, serta menyesuaikan pembelian kebutuhan pokok dengan kemampuan ekonomi keluarga.",
+    "menurunkan": "Pertahankan kemampuan ekonomi keluarga dalam memenuhi kebutuhan makan anak dan kebutuhan sehari-hari, mengelola pengeluaran agar sesuai dengan penghasilan, serta menyesuaikan pembelian kebutuhan pokok dengan kemampuan ekonomi keluarga."
+  },
+  "X3": {
+    "keterangan": "Pola Asuh",
+    "meningkatkan": "Terapkan pola asuh orang tua melalui pendekatan yang sesuai ketika anak tidak mau makan, pendampingan anak saat makan, perhatian terhadap porsi makanan, serta penerapan aturan makan yang tegas dan konsisten.",
+    "menurunkan": "Pertahankan pola asuh orang tua melalui pendekatan yang sesuai ketika anak tidak mau makan, pendampingan anak saat makan, perhatian terhadap porsi makanan, serta penerapan aturan makan yang tegas dan konsisten."
+  },
+  "X4": {
+    "keterangan": "Layanan Kesehatan",
+    "meningkatkan": "Manfaatkan layanan kesehatan yang memiliki sarana dan lingkungan bersih, peralatan yang memadai, prosedur dan waktu pelayanan yang sesuai, petugas yang mampu memberikan pelayanan secara cepat dan tepat, serta memberikan rasa aman.",
+    "menurunkan": "Pertahankan pemanfaatan layanan kesehatan yang memiliki sarana dan lingkungan bersih, peralatan yang memadai, prosedur dan waktu pelayanan yang sesuai, petugas yang mampu memberikan pelayanan secara cepat dan tepat, serta memberikan rasa aman."
+  },
+  "X5": {
+    "keterangan": "Pola Makan Anak",
+    "meningkatkan": "Perbaiki penerapan pola makan anak melalui penyusunan menu berdasarkan kandungan gizi dan standar kesehatan, penggunaan bahan makanan segar, pengolahan yang bervariasi, serta pemberian makanan secara teratur sesuai jadwal.",
+    "menurunkan": "Pertahankan pola makan anak melalui penyusunan menu berdasarkan kandungan gizi dan standar kesehatan, penggunaan bahan makanan segar, pengolahan yang bervariasi, serta pemberian makanan secara teratur sesuai jadwal."
+  },
+  "X6": {
+    "keterangan": "Status Gizi Orang Tua",
+    "meningkatkan": "Perbaiki penerapan konsumsi makanan orang tua melalui pemilihan menu yang seimbang, pemenuhan kandungan gizi yang baik, konsumsi makanan yang mengandung vitamin, serta pemenuhan jumlah makanan sesuai kebutuhan.",
+    "menurunkan": "Pertahankan konsumsi makanan orang tua melalui pemilihan menu yang seimbang, pemenuhan kandungan gizi yang baik, konsumsi makanan yang mengandung vitamin, serta pemenuhan jumlah makanan sesuai kebutuhan."
+  },
+  "X7": {
+    "keterangan": "Lingkungan",
+    "meningkatkan": "Biasakan penerapan kebersihan lingkungan keluarga melalui pemanfaatan air bersih untuk memasak dan minum, kepemilikan dan kebersihan jamban, pemenuhan jarak septic tank dengan kamar tidur, serta pembiasaan cuci tangan dengan air mengalir dan sabun.",
+    "menurunkan": "Pertahankan kebersihan lingkungan keluarga melalui pemanfaatan air bersih untuk memasak dan minum, kepemilikan dan kebersihan jamban, pemenuhan jarak septic tank dengan kamar tidur, serta pembiasaan cuci tangan dengan air mengalir dan sabun."
+  },
+  "X8": {
+    "keterangan": "Peran Pemerintah Daerah",
+    "meningkatkan": "Ikuti sosialisasi dan edukasi pemerintah daerah mengenai peningkatan gizi, pengasuhan, dan kesehatan reproduksi, serta dukung pelaksanaan program peningkatan gizi, sanitasi air berkualitas, dan penyediaan air minum.",
+    "menurunkan": "Pertahankan partisipasi dalam sosialisasi dan edukasi pemerintah daerah mengenai peningkatan gizi, pengasuhan, dan kesehatan reproduksi, serta dukung pelaksanaan program peningkatan gizi, sanitasi air berkualitas, dan penyediaan air minum."
+  },
+  "X9": {
+    "keterangan": "Dukungan Keluarga",
+    "meningkatkan": "Bangun dukungan keluarga kepada ibu melalui pendampingan perawatan anak, dukungan emosional, penyampaian informasi pertumbuhan dan perkembangan anak, serta bantuan dalam menyediakan makanan bergizi dan mengakses pelayanan kesehatan.",
+    "menurunkan": "Pertahankan dukungan keluarga kepada ibu melalui pendampingan perawatan anak, dukungan emosional, penyampaian informasi pertumbuhan dan perkembangan anak, serta bantuan dalam menyediakan makanan bergizi dan mengakses pelayanan kesehatan."
+  },
+  "X10": {
+    "keterangan": "Status Gizi Anak",
+    "meningkatkan": "Perbaiki penerapan pemberian makanan kepada anak melalui penyediaan menu yang seimbang, pemenuhan kandungan gizi yang baik, pemberian makanan yang mengandung vitamin, serta pemenuhan jumlah dan frekuensi makan.",
+    "menurunkan": "Pertahankan pemberian makanan kepada anak melalui penyediaan menu yang seimbang, pemenuhan kandungan gizi yang baik, pemberian makanan yang mengandung vitamin, serta pemenuhan jumlah dan frekuensi makan."
+  }
+}

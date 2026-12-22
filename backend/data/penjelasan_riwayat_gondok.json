@@ -1,0 +1,19 @@
+{
+  "field": "riwayat_gondok",
+  "values": {
+    "Ya": {
+      "key": "ada",
+      "label": "Memiliki Riwayat Gondok",
+      "keterangan": "Gangguan akibat kekurangan yodium berperan penting dalam pertumbuhan janin dan anak.",
+      "color": "#F08C1C",
+      "background": "#FFF1DE"
+    },
+    "Tidak": {
+      "key": "tidak_ada",
+      "label": "Tidak Memiliki Riwayat Gondok",
+      "keterangan": "Faktor risiko stunting terkait kekurangan yodium cenderung lebih rendah.",
+      "color": "#1FA454",
+      "background": "#E5F7EA"
+    }
+  }
+}
